@@ -1,3 +1,5 @@
+== EVIDENCIA alumno=E047 hora=2026-12-08T18:03:19Z origen=prerrequisitos_repetidos
+
 Alumno: E047
 Comprobación repetida: 2026-12-08T18:03:19Z
 

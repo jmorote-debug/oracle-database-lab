@@ -1,0 +1,42 @@
+== EVIDENCIA alumno=E047 hora=2026-11-26T16:40:15Z origen=t6/salud
+== EVIDENCIA contenedor=16351136ca48 dbid=1509902213 arranque=2026-11-26T16:29:54 scn=10621223
+== 1 · Carga frente a capacidad: AAS por minuto (V$CON_SYSMETRIC_HISTORY) y CPU_COUNT ==
+
+MINUT        AAS
+----- ----------
+16:35          0
+16:36        .02
+16:37          0
+16:38          0
+16:39          0
+16:40        .13
+
+SEMAFORO
+----------------------------------------------------------------------------------------------------
+VERDE    AAS máximo .1 con CPU_COUNT 2: hay holgura
+== 2 · En qué se va el tiempo (ASH, muestras de 1 s de sesiones activas de esta PDB) ==
+
+WAIT_CLASS     EVENTO                                     MUESTRAS    PCT
+-------------- ---------------------------------------- ---------- ------
+CPU            ON CPU                                           11   91.7
+User I/O       direct path write                                 1    8.3
+== 3 · Quién lo consume: SQL_ID y módulo con más muestras ==
+
+SQL_ID        MODULE           ACTION           MUESTRAS    PCT TEXTO
+------------- ---------------- -------------- ---------- ------ --------------------------------------------
+855yvjgw89nfy MMON_SLAVE       PDB Auto-Flush          1    8.3 insert into  WRH$_SYSSTAT   (dbid, per_pdb,
+                                Slave Action
+
+a7k7m050cj5x4 dbms_stats: gath "T6"."IX_T6_PE          1    8.3
+              er index stats   D_CP"
+
+751umqb58u1kn dbms_stats: gath T6.CLIENTE              1    8.3 SELECT /*+ OPT_PARAM('_parallel_syspls_obey_
+              er table stats
+
+2dt1vq42sjjv9 sqlplus@16351136                         1    8.3
+              ca48 (TNS V1-V3)
+
+5227ykzxr46kh sqlplus@16351136                         1    8.3
+              ca48 (TNS V1-V3)
+
+-- Siguiente paso: con el SQL_ID de arriba, «t6 plan SQL_ID» (playbook PB-2). Con esperas de una sola clase, PB-1 rama 2.
