@@ -1,0 +1,16 @@
+Alumno: E047
+Comprobación repetida: 2026-12-08T18:03:19Z
+
+===== 1. REPOSITORIO =====
+## perf/7-optimizacion
+M  .gitignore
+===== 2. ETIQUETA LAB 6 =====
+lab6-final
+===== 3. CONTENEDOR ORACLE =====
+CONTAINER ID   IMAGE                                                COMMAND                  CREATED       STATUS                   PORTS                                         NAMES
+16351136ca48   container-registry.oracle.com/database/free:latest   "/bin/bash -c $SCRIP…"   6 weeks ago   Up 8 minutes (healthy)   0.0.0.0:1521->1521/tcp, [::]:1521->1521/tcp   oralab-26ai
+===== 4. ESPACIO DISPONIBLE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   23G  934G   3% /
+===== 5. CODIGO DE ALUMNO =====
+ESTUDIANTE="E047"
