@@ -1,0 +1,32 @@
+== EVIDENCIA alumno=E047 hora=2026-11-26T17:26:11Z origen=t6/salud
+== EVIDENCIA contenedor=16351136ca48 dbid=1509902213 arranque=2026-11-26T16:29:54 scn=10643312
+== 1 · Carga frente a capacidad: AAS por minuto (V$CON_SYSMETRIC_HISTORY) y CPU_COUNT ==
+
+MINUT        AAS
+----- ----------
+17:21        .01
+17:22          0
+17:23          0
+17:24          0
+17:25          0
+17:25        .01
+
+SEMAFORO
+----------------------------------------------------------------------------------------------------
+VERDE    AAS máximo 0 con CPU_COUNT 2: hay holgura
+== 2 · En qué se va el tiempo (ASH, muestras de 1 s de sesiones activas de esta PDB) ==
+
+WAIT_CLASS     EVENTO                                     MUESTRAS    PCT
+-------------- ---------------------------------------- ---------- ------
+CPU            ON CPU                                            3  100.0
+== 3 · Quién lo consume: SQL_ID y módulo con más muestras ==
+
+SQL_ID        MODULE           ACTION           MUESTRAS    PCT TEXTO
+------------- ---------------- -------------- ---------- ------ --------------------------------------------
+15w1t8qpdgg5k DBMS_SCHEDULER   CLEANUP_ONLINE          1   50.0
+                               _IND_BUILD
+
+9n40brmn38yn4 sqlplus@16351136                         1   50.0
+              ca48 (TNS V1-V3)
+
+-- Siguiente paso: con el SQL_ID de arriba, «t6 plan SQL_ID» (playbook PB-2). Con esperas de una sola clase, PB-1 rama 2.

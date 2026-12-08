@@ -1,0 +1,16 @@
+== EVIDENCIA alumno=E047 hora=2026-11-26T17:26:08Z origen=inc607-arreglo-manual
+== EVIDENCIA contenedor=16351136ca48 dbid=1509902213 arranque=2026-11-26T16:29:54 scn=10643246
+== Registro del arreglo INC-607
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+PLAN_NAME			    ENA ACC FIX
+----------------------------------- --- --- ---
+SQL_PLAN_6jv11k80dz3z995a18d93	    NO	YES YES
+
+1 row selected.
+

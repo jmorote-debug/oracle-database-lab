@@ -1,0 +1,156 @@
+== EVIDENCIA alumno=E047 hora=2026-11-26T17:28:55Z origen=inc612-arreglo-manual
+== EVIDENCIA contenedor=16351136ca48 dbid=1509902213 arranque=2026-11-26T16:29:54 scn=10643575
+== Registro del arreglo INC-612
+
+Session altered.
+
+==== 1. PLAN ORIGINAL SIN INDICE FUNCIONAL ====
+
+Session altered.
+
+
+MAX(ID_CLIENTE)
+---------------
+	  39117
+
+1 row selected.
+
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID	cr27t1183mmcv, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ /* inc612_antes */
+MAX(id_cliente) FROM t6.cliente WHERE UPPER(email) =
+UPPER('Cliente39117@TiendaSur.es')
+
+Plan hash value: 3573292831
+
+----------------------------------------------------------------------------------------
+| Id  | Operation	   | Name    | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+----------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT   |	     |	    1 |        |      1 |00:00:00.04 |	  1425 |
+|   1 |  SORT AGGREGATE    |	     |	    1 |      1 |      1 |00:00:00.04 |	  1425 |
+|*  2 |   TABLE ACCESS FULL| CLIENTE |	    1 |   1000 |      1 |00:00:00.04 |	  1425 |
+----------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter(UPPER("EMAIL")='CLIENTE39117@TIENDASUR.ES')
+
+
+21 rows selected.
+
+==== 2. CREAR INDICE INVISIBLE ====
+
+Index created.
+
+
+INDEX_NAME															 VISIBILIT STATUS
+-------------------------------------------------------------------------------------------------------------------------------- --------- --------
+IX_T6_INC612_EMAIL_UPPER													 INVISIBLE VALID
+
+1 row selected.
+
+==== 3. PROBAR INDICE SOLO EN ESTA SESION ====
+
+Session altered.
+
+
+MAX(ID_CLIENTE)
+---------------
+	  39117
+
+1 row selected.
+
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID	fgpmv4n5xkuw1, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ /* inc612_prueba */
+MAX(id_cliente) FROM t6.cliente WHERE UPPER(email) =
+UPPER('Cliente39117@TiendaSur.es')
+
+Plan hash value: 3741932254
+
+---------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation			     | Name			| Starts | E-Rows | A-Rows |   A-Time	| Buffers |
+---------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT		     |				|      1 |	  |	 1 |00:00:00.01 |	4 |
+|   1 |  SORT AGGREGATE 		     |				|      1 |	1 |	 1 |00:00:00.01 |	4 |
+|   2 |   TABLE ACCESS BY INDEX ROWID BATCHED| CLIENTE			|      1 |	1 |	 1 |00:00:00.01 |	4 |
+|*  3 |    INDEX RANGE SCAN		     | IX_T6_INC612_EMAIL_UPPER |      1 |	1 |	 1 |00:00:00.01 |	3 |
+---------------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   3 - access("CLIENTE"."SYS_NC00011$"='CLIENTE39117@TIENDASUR.ES')
+
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=AUTO (SYSTEM))
+
+
+26 rows selected.
+
+==== 4. COMPROBAR QUE UTILIZA EL INDICE NUEVO ====
+
+PL/SQL procedure successfully completed.
+
+==== 5. PUBLICAR INDICE PARA TODA LA APLICACION ====
+
+Session altered.
+
+
+Index altered.
+
+
+INDEX_NAME															 VISIBILIT STATUS
+-------------------------------------------------------------------------------------------------------------------------------- --------- --------
+IX_T6_INC612_EMAIL_UPPER													 VISIBLE   VALID
+
+1 row selected.
+
+==== 6. PRUEBA CON EL INDICE PUBLICADO ====
+
+MAX(ID_CLIENTE)
+---------------
+	  39117
+
+1 row selected.
+
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID	4k6f28mdvub29, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ /* inc612_final */
+MAX(id_cliente) FROM t6.cliente WHERE UPPER(email) =
+UPPER('Cliente39117@TiendaSur.es')
+
+Plan hash value: 3741932254
+
+---------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation			     | Name			| Starts | E-Rows | A-Rows |   A-Time	| Buffers |
+---------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT		     |				|      1 |	  |	 1 |00:00:00.01 |	4 |
+|   1 |  SORT AGGREGATE 		     |				|      1 |	1 |	 1 |00:00:00.01 |	4 |
+|   2 |   TABLE ACCESS BY INDEX ROWID BATCHED| CLIENTE			|      1 |	2 |	 1 |00:00:00.01 |	4 |
+|*  3 |    INDEX RANGE SCAN		     | IX_T6_INC612_EMAIL_UPPER |      1 |	1 |	 1 |00:00:00.01 |	3 |
+---------------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   3 - access("CLIENTE"."SYS_NC00011$"='CLIENTE39117@TIENDASUR.ES')
+
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=AUTO (SYSTEM))
+
+
+26 rows selected.
+
