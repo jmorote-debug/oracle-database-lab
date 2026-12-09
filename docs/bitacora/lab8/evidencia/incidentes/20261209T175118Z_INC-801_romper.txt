@@ -1,0 +1,4 @@
+== EVIDENCIA alumno=E047 hora=2026-12-09T17:51:17Z origen=t8/INC-801_romper
+== EVIDENCIA contenedor=16351136ca48 dbid=1509902213 arranque=2026-12-09T17:48:54 scn=13691611
+== INC-801 · romper · alumno E047 · semilla 47
+Roto: las transferencias de la cuenta 147 no terminan.

@@ -1,0 +1,6 @@
+== EVIDENCIA alumno=E047 hora=2026-12-09T17:55:57Z origen=t8/INC-808_verificar
+== EVIDENCIA contenedor=16351136ca48 dbid=1509902213 arranque=2026-12-09T17:48:54 scn=13693062
+== INC-808 · verificar · alumno E047 · semilla 47
+OK    Incidente INC-808 roto para E047 (semilla 47) el 2026-12-09 17:54 · segmento vetado ESTANDAR
+OK    clientes de la campaña (con segmento y no vetado) (600)
+OK    la lista de vetados sigue teniendo su NULL (no se arregla borrando datos) (1)

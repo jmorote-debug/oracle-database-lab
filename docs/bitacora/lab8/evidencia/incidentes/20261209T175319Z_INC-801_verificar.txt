@@ -1,0 +1,7 @@
+== EVIDENCIA alumno=E047 hora=2026-12-09T17:53:19Z origen=t8/INC-801_verificar
+== EVIDENCIA contenedor=16351136ca48 dbid=1509902213 arranque=2026-12-09T17:48:54 scn=13691718
+== INC-801 · verificar · alumno E047 · semilla 47
+OK    Incidente INC-801 roto para E047 (semilla 47) el 2026-12-09 17:51 · cuenta 147
+OK    sesiones esperando un bloqueo de fila (enq: TX) (0)
+OK    las tres transferencias de la cuenta 147 confirmadas (saldo 1000 + 15) (1015)
+OK    prevención: MAX_IDLE_BLOCKER_TIME = 5 minutos
