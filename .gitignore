@@ -7,3 +7,4 @@ backups/
 # Cachés de Python
 __pycache__/
 scripts/t6/salidas/
+scripts/t8/salidas/
