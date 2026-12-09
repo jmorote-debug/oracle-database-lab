@@ -1,4 +1,4 @@
-######## Verificación final del Laboratorio 8 · alumno E047 · 2026-12-09 19:42
+######## Verificación final del Laboratorio 8 · alumno E047 · 2026-12-09 19:48
 == Parte A · Punto de partida ==
   [OK]    ESTUDIANTE=E047 en config/.env
   [OK]    CDB abierta (READWRITE)
@@ -34,7 +34,7 @@
   [OK]    scripts/t8/salidas fuera de Git
   [OK]    ningún archivo de la base ni traza en Git
   [OK]    código de alumno E047 en config/.env
-  [OK]    docs/bitacora/lab8-ia.md con 5 entrada(s) declarada(s)
+  [OK]    docs/bitacora/lab8-ia.md con 8 entrada(s) declarada(s)
   [OK]    primera línea: «He leído la política de uso de IA de la asignatura.»
   [OK]    ningún archivo de agente de IA (.claude/, CLAUDE.md, AGENTS.md, .cursor/…)
   [OK]    ningún commit con firma o coautor de IA (lab7-final..HEAD)
